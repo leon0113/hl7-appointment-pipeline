@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 import psycopg
+from psycopg.rows import tuple_row
 
 from pipeline.hl7_parser import parse_message
 from pipeline.models import AppointmentMessage
@@ -149,7 +150,8 @@ def _appointment_row(message: AppointmentMessage) -> dict:
 
 
 def _count(conn: psycopg.Connection, table: str) -> int:
-    return conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+    with conn.cursor(row_factory=tuple_row) as cur:
+        return cur.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
 
 
 def load_messages(conn: psycopg.Connection, items: list[tuple[str, str]]) -> LoadResult:

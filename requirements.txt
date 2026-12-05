@@ -11,3 +11,6 @@ pytest-cov==7.1.0
 python-dotenv==1.2.4
 typing_extensions==4.16.0
 tzdata==2026.6
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
