@@ -4,7 +4,7 @@ An end-to-end healthcare data pipeline that ingests **HL7 v2 SIU scheduling mess
 
 **Stack:** Python · FastAPI · PostgreSQL (Neon) · psycopg 3 · pytest · GitHub Actions · Docker · Coolify · Retool
 
-**Live API:** `<API_URL>/docs` (Swagger) · `<API_URL>/health`
+**Live API:** `http://gfcj7ux8usk3eso3uihxnwrv.144.126.147.89.sslip.io/docs` (Swagger) · `http://gfcj7ux8usk3eso3uihxnwrv.144.126.147.89.sslip.io/health`
 
 ---
 
